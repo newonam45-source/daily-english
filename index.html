@@ -2,400 +2,298 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Daily English</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2457d6">
+<title>Travel English v5</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#3867d6">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{
-  --bg:#f5f7fb; --card:#fff; --text:#172033; --sub:#6b7280;
-  --line:#e7eaf0; --accent:#3867d6; --accent2:#eef3ff; --ok:#14804a; --bad:#c0392b;
+ --bg:#f6f8fc;--card:#fff;--text:#162033;--muted:#6d7685;--line:#e7ebf2;
+ --accent:#2457d6;--accent2:#edf2ff;--ok:#1e8e5a;--bad:#c94338;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg);color:var(--text)}
-.app{max-width:760px;margin:auto;min-height:100vh;padding:18px 16px 88px}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--text)}
+button,input{font:inherit}
+button{touch-action:manipulation}
+.app{max-width:760px;margin:auto;padding:18px 16px 100px}
 .header{padding:8px 2px 18px}
-.header h1{margin:0;font-size:34px;letter-spacing:-1px}
-.header p{margin:6px 0 0;color:var(--sub);font-size:15px}
-.card{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 7px 24px rgba(30,41,59,.07);margin-bottom:16px}
-.title{font-size:22px;font-weight:800;margin-bottom:8px}
-.en{font-size:28px;font-weight:800;line-height:1.35;word-break:keep-all}
-.kr{font-size:17px;color:var(--sub);margin-top:6px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-button{border:0;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:700;background:#edf0f5;color:var(--text)}
-button.primary{background:var(--accent);color:#fff}
-button.sound{background:var(--accent2);color:var(--accent)}
-button.option{width:100%;text-align:left;background:#f7f8fb;border:1px solid var(--line);font-weight:600}
-button.option:active{transform:scale(.99)}
-input{width:100%;border:1.5px solid #cfd5df;border-radius:14px;padding:16px;font-size:19px;outline:none;background:#fff}
-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,103,214,.12)}
-.progress{height:9px;background:#edf0f5;border-radius:99px;overflow:hidden;margin:14px 0 18px}
-.progress > div{height:100%;background:var(--accent);width:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#f7f8fb;border-radius:15px;padding:14px;text-align:center}
-.stat b{display:block;font-size:22px}
-.stat span{font-size:12px;color:var(--sub)}
-.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:10}
-.navinner{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.nav button{padding:10px 4px;background:transparent;font-size:13px;color:var(--sub)}
-.nav button.active{color:var(--accent);background:var(--accent2)}
+.header h1{margin:0;font-size:31px;font-weight:900;letter-spacing:-1px}
+.header p{margin:7px 0 0;color:var(--muted)}
+.card{background:var(--card);border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 10px 28px rgba(30,45,80,.07)}
+.title{font-size:21px;font-weight:900;margin-bottom:12px}
+.sub{font-size:14px;color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scenario{border:1px solid var(--line);background:#fbfcfe;border-radius:17px;padding:15px;text-align:left;min-height:92px}
+.scenario b{display:block;font-size:16px;margin-bottom:5px}
+.scenario span{font-size:13px;color:var(--muted)}
+.btn{border:0;border-radius:15px;padding:14px 16px;font-weight:800;background:#eef1f6;color:var(--text);min-height:48px}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.sound{background:var(--accent2);color:var(--accent)}
+.btn.full{width:100%}
+.btn:active{transform:scale(.98)}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.msg{max-width:88%;padding:13px 15px;border-radius:18px;line-height:1.48}
+.msg.them{align-self:flex-start;background:#eef1f6;border-bottom-left-radius:6px}
+.msg.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:6px}
+.msg .who{font-size:11px;font-weight:800;opacity:.68;margin-bottom:4px}
+.msg .kr{font-size:12px;opacity:.72;margin-top:5px}
+.controls{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:14px}
+input{width:100%;border:1.5px solid #ccd3df;border-radius:15px;padding:15px;font-size:17px;outline:none}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(36,87,214,.12)}
+.status{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}
+.tip{background:#fff7df;border:1px solid #f3df9a;border-radius:16px;padding:13px;margin-top:12px}
+.tip b{font-size:13px}
+.tip div{font-size:14px;margin-top:4px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:20}
+.navin{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.nav button{border:0;background:transparent;border-radius:14px;padding:9px 4px;color:#737c8a;font-weight:800}
+.nav button.active{background:var(--accent2);color:var(--accent)}
 .hidden{display:none!important}
-.feedback{padding:14px;border-radius:14px;margin-top:14px;font-weight:700}
-.feedback.ok{background:#eaf8f0;color:var(--ok)}
-.feedback.bad{background:#fff0ee;color:var(--bad)}
-.small{font-size:13px;color:var(--sub)}
-.listitem{padding:13px 0;border-bottom:1px solid var(--line)}
-.listitem:last-child{border:0}
-.mode{display:flex;gap:8px;margin-top:12px}
-.mode button{flex:1;padding:10px;font-size:14px}
-@media(max-width:480px){
- .header h1{font-size:30px}
- .card{padding:18px}
- .en{font-size:25px}
- .stats{grid-template-columns:1fr 1fr 1fr}
-}
+.progress{height:8px;background:#edf0f5;border-radius:999px;overflow:hidden;margin:10px 0 16px}
+.progress>div{height:100%;background:var(--accent);width:0;transition:.2s}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.header h1{font-size:28px}}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="header">
-    <h1>Daily English</h1>
-    <p>매일 20문제, 부담 없이 영어 습관 만들기</p>
-  </header>
+<header class="header">
+ <h1>Travel English v5</h1>
+ <p>실전 여행 역할극 · 내가 말하면 상대방이 자동으로 답해요</p>
+</header>
 
-  <section id="homeView">
-    <div class="card">
-      <div class="title">오늘의 표현</div>
-      <div class="row">
-        <div id="todayEn" class="en" style="flex:1"></div>
-        <button class="sound" onclick="speak(document.getElementById('todayEn').textContent)">🔊 듣기</button>
-      </div>
-      <div id="todayKr" class="kr"></div>
-      <div style="height:18px"></div>
-      <div id="todayExample" style="font-size:18px;font-weight:700"></div>
-      <div id="todayExampleKr" class="kr"></div>
-      <div style="height:18px"></div>
-      <button class="primary" style="width:100%" onclick="startQuiz()">오늘 20문제 시작</button>
-      <button id="installBtn" class="hidden" style="width:100%;margin-top:10px" onclick="installPWA()">📲 홈 화면에 설치</button>
-    </div>
+<section id="homeView">
+ <div class="card">
+  <div class="title">역할극 상황 선택</div>
+  <div class="grid" id="scenarioGrid"></div>
+ </div>
 
-    <div class="card">
-      <div class="title">학습 현황</div>
-      <div class="stats">
-        <div class="stat"><b id="streak">0</b><span>연속 학습일</span></div>
-        <div class="stat"><b id="accuracy">0%</b><span>누적 정답률</span></div>
-        <div class="stat"><b id="wrongCount">0</b><span>오답 단어</span></div>
-      </div>
-    </div>
-  </section>
+ <div class="card">
+  <div class="title">사용 방법</div>
+  <div class="sub">
+   ① 상황 선택 → ② 상대방의 영어를 듣기 → ③ 🎤 버튼을 눌러 영어로 답하기 → ④ 앱이 다음 답변을 자동으로 말합니다.<br><br>
+   음성 인식이 잘 안 되면 영어 문장을 직접 입력해도 됩니다.
+  </div>
+ </div>
+</section>
 
-  <section id="quizView" class="hidden">
-    <div class="card">
-      <div class="row" style="justify-content:space-between">
-        <div class="title" style="margin:0">단어 퀴즈</div>
-        <div id="qNum" class="small"></div>
-      </div>
-      <div class="progress"><div id="bar"></div></div>
-      <div class="row">
-        <div id="qWord" class="en" style="flex:1"></div>
-        <button class="sound" onclick="speak(document.getElementById('qWord').textContent)">🔊 발음</button>
-      </div>
-      <div class="mode">
-        <button id="choiceModeBtn" class="primary" onclick="setMode('choice')">객관식</button>
-        <button id="typeModeBtn" onclick="setMode('type')">직접 입력</button>
-      </div>
-      <div id="options" style="display:grid;gap:10px;margin-top:18px"></div>
-      <div id="typeArea" class="hidden" style="margin-top:18px">
-        <div class="row" style="align-items:stretch">
-          <input id="answerInput" type="text" autocomplete="off" autocorrect="off" placeholder="뜻을 입력하세요" style="flex:1;min-width:0">
-          <button id="micBtn" class="sound" type="button" onclick="startVoiceInput()" style="white-space:nowrap">🎤 말하기</button>
-        </div>
-        <div id="voiceStatus" class="small" style="margin-top:8px"></div>
-        <button class="primary" style="width:100%;margin-top:10px" onclick="submitTyped()">정답 확인</button>
-      </div>
-      <div id="feedback" class="hidden"></div>
-      <button id="nextBtn" class="primary hidden" style="width:100%;margin-top:12px" onclick="nextQuestion()">다음 문제</button>
-    </div>
-  </section>
+<section id="roleView" class="hidden">
+ <div class="card">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:start">
+   <div>
+    <div id="sceneTitle" class="title" style="margin-bottom:3px"></div>
+    <div id="sceneDesc" class="sub"></div>
+   </div>
+   <button class="btn" id="restartBtn">↻</button>
+  </div>
 
-  <section id="wrongView" class="hidden">
-    <div class="card">
-      <div class="title">오답노트</div>
-      <div id="wrongList"></div>
-    </div>
-  </section>
+  <div class="progress"><div id="roleProgress"></div></div>
+  <div id="chat" class="chat"></div>
 
-  <section id="statsView" class="hidden">
-    <div class="card">
-      <div class="title">학습기록</div>
-      <div id="statsText"></div>
-    </div>
-  </section>
+  <div class="tip">
+   <b>💡 이렇게 말해보세요</b>
+   <div id="hintText"></div>
+   <div id="hintKr" class="sub"></div>
+  </div>
+
+  <div class="controls">
+   <input id="replyInput" placeholder="영어로 답해보세요" autocomplete="off" autocorrect="off">
+   <button class="btn sound" id="micBtn">🎤</button>
+  </div>
+  <div id="voiceStatus" class="status"></div>
+  <button class="btn primary full" id="sendBtn">내 답변 보내기</button>
+ </div>
+</section>
+
+<section id="historyView" class="hidden">
+ <div class="card">
+  <div class="title">연습 기록</div>
+  <div id="historyList" class="sub"></div>
+ </div>
+</section>
 </div>
 
 <div class="nav">
-  <div class="navinner">
-    <button id="navHome" class="active" onclick="showView('home')">🏠<br>홈</button>
-    <button id="navQuiz" onclick="startQuiz()">🧠<br>퀴즈</button>
-    <button id="navWrong" onclick="showView('wrong')">📒<br>오답</button>
-    <button id="navStats" onclick="showView('stats')">📊<br>기록</button>
-  </div>
+ <div class="navin">
+  <button data-view="home" class="active">🏠<br>상황</button>
+  <button data-view="role">💬<br>역할극</button>
+  <button data-view="history">📊<br>기록</button>
+ </div>
 </div>
 
 <script>
-const expressions = [
- ["I'm getting used to it.","익숙해지고 있어요.","I'm getting used to waking up early.","저는 일찍 일어나는 것에 익숙해지고 있어요."],
- ["It takes time.","시간이 좀 걸려요.","Learning a language takes time.","언어를 배우는 데는 시간이 걸려요."],
- ["Keep it up!","계속 힘내세요!","You're doing great. Keep it up!","아주 잘하고 있어요. 계속 힘내세요!"],
- ["That makes sense.","말이 되네요 / 이해돼요.","Oh, that makes sense now.","아, 이제 이해가 되네요."],
- ["I'll give it a try.","한번 해볼게요.","It looks difficult, but I'll give it a try.","어려워 보이지만 한번 해볼게요."],
- ["No worries.","괜찮아요 / 걱정하지 마세요.","No worries. I can help you.","괜찮아요. 제가 도와드릴게요."],
- ["Sounds good.","좋아요 / 괜찮네요.","Let's meet at seven. Sounds good.","7시에 만나요. 좋아요."]
-];
-
-const vocab = [
- ["apple","사과"],["water","물"],["friend","친구"],["time","시간"],["family","가족"],
- ["work","일"],["happy","행복한"],["morning","아침"],["school","학교"],["book","책"],
- ["house","집"],["food","음식"],["today","오늘"],["tomorrow","내일"],["beautiful","아름다운"],
- ["easy","쉬운"],["difficult","어려운"],["learn","배우다"],["practice","연습하다"],["remember","기억하다"],
- ["weather","날씨"],["window","창문"],["chair","의자"],["market","시장"],["travel","여행"],
- ["early","일찍"],["late","늦은"],["together","함께"],["answer","대답"],["question","질문"],
- ["listen","듣다"],["speak","말하다"],["write","쓰다"],["read","읽다"],["kind","친절한"],
- ["strong","강한"],["small","작은"],["large","큰"],["clean","깨끗한"],["busy","바쁜"]
-];
-
-let state = JSON.parse(localStorage.getItem("dailyEnglishState") || "null") || {
- streak:0,lastDate:"",total:0,correct:0,wrong:{},studyDays:[]
-};
-
-let quiz=[], idx=0, score=0, answered=false, mode="choice";
-
-function save(){ localStorage.setItem("dailyEnglishState",JSON.stringify(state)); }
-
-function dayKey(){
- const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-}
-function markStudy(){
- const today=dayKey();
- if(state.lastDate!==today){
-   if(state.lastDate){
-     const a=new Date(state.lastDate+"T00:00:00"), b=new Date(today+"T00:00:00");
-     const diff=Math.round((b-a)/86400000);
-     state.streak = diff===1 ? state.streak+1 : 1;
-   }else state.streak=1;
-   state.lastDate=today;
-   if(!state.studyDays.includes(today)) state.studyDays.push(today);
-   save();
+const SCENARIOS = [
+ {
+  id:"directions", icon:"🗺️", title:"길 묻기", desc:"박물관까지 가는 길 묻기",
+  turns:[
+   {them:"Hello. Can I help you?", themKr:"안녕하세요. 도와드릴까요?", hint:"Excuse me, how do I get to the museum?", hintKr:"실례합니다. 박물관에는 어떻게 가나요?"},
+   {them:"Go straight for two blocks and turn left at the second corner.", themKr:"두 블록 직진한 뒤 두 번째 모퉁이에서 왼쪽으로 도세요.", hint:"Is it far from here?", hintKr:"여기서 먼가요?"},
+   {them:"No, it's about a five-minute walk.", themKr:"아니요, 걸어서 약 5분이에요.", hint:"Thank you very much.", hintKr:"정말 감사합니다."},
+   {them:"You're welcome. Have a nice day!", themKr:"천만에요. 좋은 하루 보내세요!", hint:"You too!", hintKr:"당신도요!"}
+  ]
+ },
+ {
+  id:"building", icon:"🏢", title:"건물 찾기", desc:"건물 안에서 위치 묻기",
+  turns:[
+   {them:"Good afternoon. What are you looking for?", themKr:"안녕하세요. 무엇을 찾고 계신가요?", hint:"Where is the elevator?", hintKr:"엘리베이터가 어디에 있나요?"},
+   {them:"It's just around the corner on your right.", themKr:"모퉁이를 돌면 오른쪽에 바로 있어요.", hint:"Which floor is the restaurant on?", hintKr:"식당은 몇 층에 있나요?"},
+   {them:"The restaurant is on the fifth floor.", themKr:"식당은 5층에 있어요.", hint:"Is there a restroom nearby?", hintKr:"근처에 화장실이 있나요?"},
+   {them:"Yes. It's next to the elevator.", themKr:"네. 엘리베이터 옆에 있어요.", hint:"Thank you.", hintKr:"감사합니다."}
+  ]
+ },
+ {
+  id:"hotel", icon:"🏨", title:"호텔", desc:"체크인과 객실 문의",
+  turns:[
+   {them:"Welcome. How can I help you?", themKr:"어서 오세요. 무엇을 도와드릴까요?", hint:"I have a reservation under Kim.", hintKr:"김이라는 이름으로 예약했어요."},
+   {them:"May I see your passport, please?", themKr:"여권을 보여주시겠어요?", hint:"Sure. Here you are.", hintKr:"네. 여기 있습니다."},
+   {them:"Your room is on the eighth floor.", themKr:"객실은 8층입니다.", hint:"What time is breakfast?", hintKr:"아침 식사는 몇 시인가요?"},
+   {them:"Breakfast is from seven to ten.", themKr:"아침 식사는 7시부터 10시까지입니다.", hint:"Thank you very much.", hintKr:"감사합니다."}
+  ]
+ },
+ {
+  id:"restaurant", icon:"🍽️", title:"식당", desc:"자리·주문·계산",
+  turns:[
+   {them:"Good evening. How many people?", themKr:"안녕하세요. 몇 분이신가요?", hint:"A table for two, please.", hintKr:"두 명 자리 부탁합니다."},
+   {them:"Right this way. Here is the menu.", themKr:"이쪽으로 오세요. 메뉴입니다.", hint:"What do you recommend?", hintKr:"추천 메뉴가 뭐예요?"},
+   {them:"The grilled chicken is very popular.", themKr:"구운 치킨이 아주 인기 있어요.", hint:"I'll have that, please.", hintKr:"그걸로 주세요."},
+   {them:"Certainly. Anything to drink?", themKr:"알겠습니다. 음료는 필요하세요?", hint:"Just water, please.", hintKr:"물만 주세요."},
+   {them:"Of course.", themKr:"네, 알겠습니다.", hint:"Could we have the bill, please?", hintKr:"계산서 부탁합니다."}
+  ]
+ },
+ {
+  id:"taxi", icon:"🚕", title:"택시", desc:"목적지와 요금 말하기",
+  turns:[
+   {them:"Hello. Where would you like to go?", themKr:"안녕하세요. 어디로 가시나요?", hint:"Please take me to this hotel.", hintKr:"이 호텔로 가주세요."},
+   {them:"Sure. It will take about twenty minutes.", themKr:"네. 약 20분 정도 걸립니다.", hint:"How much will it cost?", hintKr:"요금이 얼마나 나올까요?"},
+   {them:"It should be around twenty dollars.", themKr:"20달러 정도 나올 거예요.", hint:"Okay. Please stop here.", hintKr:"알겠습니다. 여기 세워주세요."},
+   {them:"Here you are.", themKr:"도착했습니다.", hint:"Thank you. Keep the change.", hintKr:"감사합니다. 잔돈은 가지세요."}
+  ]
+ },
+ {
+  id:"airport", icon:"✈️", title:"공항", desc:"체크인과 탑승구 찾기",
+  turns:[
+   {them:"Good morning. Where are you flying today?", themKr:"안녕하세요. 오늘 어디로 가시나요?", hint:"I'm flying to Hong Kong.", hintKr:"홍콩으로 갑니다."},
+   {them:"May I see your passport and ticket?", themKr:"여권과 티켓을 보여주시겠어요?", hint:"Here you are.", hintKr:"여기 있습니다."},
+   {them:"Would you like a window or aisle seat?", themKr:"창가와 통로 중 어느 좌석을 원하세요?", hint:"A window seat, please.", hintKr:"창가 좌석으로 주세요."},
+   {them:"Your gate is B12. Boarding starts at 10:20.", themKr:"탑승구는 B12이고 10시 20분부터 탑승합니다.", hint:"Where is gate B12?", hintKr:"B12 탑승구가 어디인가요?"},
+   {them:"Go straight and follow the signs.", themKr:"직진해서 표지판을 따라가세요.", hint:"Thank you.", hintKr:"감사합니다."}
+  ]
  }
-}
+];
 
-let recognition = null;
-let listening = false;
+let state=JSON.parse(localStorage.getItem("travelEnglishV5")||"null")||{sessions:0,completed:0,lastScenario:""};
+let current=null,turn=0,listening=false,recognition=null;
 
-function startVoiceInput(){
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SpeechRecognition){
-    alert("이 브라우저에서는 음성 입력을 지원하지 않아요.\nChrome 최신 버전에서 다시 시도해 주세요.");
-    return;
-  }
-
-  if(listening && recognition){
-    recognition.stop();
-    return;
-  }
-
-  recognition = new SpeechRecognition();
-  recognition.lang = "ko-KR";
-  recognition.interimResults = true;
-  recognition.continuous = false;
-  recognition.maxAlternatives = 1;
-
-  recognition.onstart = () => {
-    listening = true;
-    micBtn.textContent = "⏹ 듣는 중";
-    voiceStatus.textContent = "한국어로 뜻을 말해 주세요…";
-  };
-
-  recognition.onresult = (event) => {
-    let transcript = "";
-    for(let i = event.resultIndex; i < event.results.length; i++){
-      transcript += event.results[i][0].transcript;
-    }
-    answerInput.value = transcript.trim();
-  };
-
-  recognition.onerror = (event) => {
-    let msg = "음성 입력 중 오류가 발생했어요.";
-    if(event.error === "not-allowed") msg = "마이크 권한을 허용해 주세요.";
-    else if(event.error === "no-speech") msg = "음성이 들리지 않았어요. 다시 말해 주세요.";
-    else if(event.error === "network") msg = "음성 인식에 네트워크 연결이 필요할 수 있어요.";
-    voiceStatus.textContent = msg;
-  };
-
-  recognition.onend = () => {
-    listening = false;
-    micBtn.textContent = "🎤 말하기";
-    if(answerInput.value.trim()){
-      voiceStatus.textContent = "인식 완료. 내용이 맞는지 확인해 주세요.";
-    }
-  };
-
-  try{
-    recognition.start();
-  }catch(e){
-    voiceStatus.textContent = "음성 입력을 다시 눌러 주세요.";
-  }
-}
-
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("travelEnglishV5",JSON.stringify(state))}
 function speak(text){
- if(!("speechSynthesis" in window)){ alert("이 브라우저에서는 발음 기능을 지원하지 않아요."); return; }
+ if(!("speechSynthesis"in window))return;
  speechSynthesis.cancel();
  const u=new SpeechSynthesisUtterance(text);
- u.lang="en-US"; u.rate=.86; u.pitch=1;
+ u.lang="en-US";u.rate=.86;u.pitch=1;
  speechSynthesis.speak(u);
 }
-function todayExpression(){
- const start=new Date(2026,0,1);
- const now=new Date(); const n=Math.floor((now-start)/86400000);
- return expressions[Math.abs(n)%expressions.length];
+function addMsg(who,en,kr){
+ const d=document.createElement("div");
+ d.className="msg "+(who==="them"?"them":"me");
+ d.innerHTML=`<div class="who">${who==="them"?"상대방":"나"}</div><div>${en}</div>${kr?`<div class="kr">${kr}</div>`:""}`;
+ $("chat").appendChild(d);
+ setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"nearest"}),50);
 }
-function refreshHome(){
- const e=todayExpression();
- todayEn.textContent=e[0]; todayKr.textContent=e[1]; todayExample.textContent=e[2]; todayExampleKr.textContent=e[3];
- streak.textContent=state.streak;
- accuracy.textContent=state.total?Math.round(state.correct/state.total*100)+"%":"0%";
- wrongCount.textContent=Object.keys(state.wrong).length;
+function renderScenarios(){
+ $("scenarioGrid").innerHTML="";
+ SCENARIOS.forEach(s=>{
+  const b=document.createElement("button");b.className="scenario";
+  b.innerHTML=`<b>${s.icon} ${s.title}</b><span>${s.desc}</span>`;
+  b.addEventListener("click",()=>startScenario(s));
+  $("scenarioGrid").appendChild(b);
+ });
 }
 function showView(name){
- ["home","quiz","wrong","stats"].forEach(v=>document.getElementById(v+"View").classList.add("hidden"));
- document.getElementById(name+"View").classList.remove("hidden");
- ["Home","Quiz","Wrong","Stats"].forEach(v=>document.getElementById("nav"+v).classList.remove("active"));
- document.getElementById("nav"+name[0].toUpperCase()+name.slice(1)).classList.add("active");
- if(name==="home")refreshHome();
- if(name==="wrong")renderWrong();
- if(name==="stats")renderStats();
+ ["home","role","history"].forEach(v=>$(v+"View").classList.add("hidden"));
+ $(name+"View").classList.remove("hidden");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+ if(name==="history")renderHistory();
 }
-function shuffled(arr){return [...arr].sort(()=>Math.random()-.5)}
-function startQuiz(){
- markStudy();
- quiz=shuffled(vocab).slice(0,20);
- idx=0;score=0;answered=false;
- showView("quiz"); renderQuestion();
+function startScenario(s){
+ current=s;turn=0;state.sessions++;state.lastScenario=s.id;save();
+ $("sceneTitle").textContent=s.icon+" "+s.title;
+ $("sceneDesc").textContent=s.desc;
+ $("chat").innerHTML="";
+ $("replyInput").value="";
+ showView("role");
+ showTurn();
 }
-function setMode(m){
- mode=m;
- choiceModeBtn.classList.toggle("primary",m==="choice");
- typeModeBtn.classList.toggle("primary",m==="type");
- options.classList.toggle("hidden",m!=="choice");
- typeArea.classList.toggle("hidden",m!=="type");
- if(m==="type") setTimeout(()=>answerInput.focus(),100);
+function showTurn(){
+ if(!current)return;
+ const t=current.turns[turn];
+ if(!t){finishScenario();return}
+ $("roleProgress").style.width=`${turn/current.turns.length*100}%`;
+ addMsg("them",t.them,t.themKr);
+ $("hintText").textContent=t.hint;
+ $("hintKr").textContent=t.hintKr;
+ $("voiceStatus").textContent="";
+ setTimeout(()=>speak(t.them),250);
 }
-function renderQuestion(){
- if(idx>=quiz.length){ finishQuiz(); return; }
- answered=false;
- feedback.className="hidden"; nextBtn.classList.add("hidden");
- const [word,meaning]=quiz[idx];
- qNum.textContent=`${idx+1} / 20`;
- bar.style.width=`${(idx/20)*100}%`;
- qWord.textContent=word;
- answerInput.value="";
- const wrong=shuffled(vocab.filter(v=>v[0]!==word)).slice(0,3).map(v=>v[1]);
- const opts=shuffled([meaning,...wrong]);
- options.innerHTML="";
- opts.forEach(o=>{
-   const b=document.createElement("button"); b.className="option"; b.textContent=o;
-   b.onclick=()=>submitAnswer(o); options.appendChild(b);
- });
- setMode(mode);
-}
-function normalize(s){return s.trim().replace(/\s+/g,"");}
-function submitTyped(){
- if(!answerInput.value.trim()){alert("답을 입력해 주세요.");return;}
- submitAnswer(answerInput.value);
-}
-function submitAnswer(ans){
- if(answered)return; answered=true;
- const [word,meaning]=quiz[idx];
- const ok=normalize(ans)===normalize(meaning);
- state.total++;
- if(ok){state.correct++;score++;}
- else{
-   if(!state.wrong[word]) state.wrong[word]={meaning,count:0};
-   state.wrong[word].count++;
+function sendReply(){
+ if(!current)return;
+ const text=$("replyInput").value.trim();
+ if(!text){$("voiceStatus").textContent="영어로 답하거나 🎤 버튼을 눌러 말해보세요.";return}
+ addMsg("me",text,"");
+ $("replyInput").value="";
+ turn++;
+ if(turn<current.turns.length){
+   setTimeout(showTurn,650);
+ }else{
+   setTimeout(finishScenario,650);
  }
- save();
- feedback.className="feedback "+(ok?"ok":"bad");
- feedback.textContent=ok?"정답입니다! 🎉":`아쉬워요. 정답은 “${meaning}”입니다.`;
- nextBtn.classList.remove("hidden");
 }
-function nextQuestion(){idx++;renderQuestion();}
-function finishQuiz(){
- bar.style.width="100%";
- const pct=Math.round(score/20*100);
- quizView.innerHTML=`
- <div class="card">
-   <div class="title">오늘의 20문제 완료 🎉</div>
-   <div class="en">${score} / 20</div>
-   <div class="kr">정답률 ${pct}%</div>
-   <div style="height:18px"></div>
-   <button class="primary" style="width:100%" onclick="showView('wrong')">오답노트 보기</button>
-   <button style="width:100%;margin-top:10px" onclick="location.reload()">홈으로</button>
- </div>`;
+function finishScenario(){
+ $("roleProgress").style.width="100%";
+ addMsg("them","Great job! You completed this conversation.","잘했어요! 이 대화를 끝까지 완료했습니다.");
+ speak("Great job! You completed this conversation.");
+ state.completed++;save();
+ $("hintText").textContent="다른 상황도 연습해보세요.";
+ $("hintKr").textContent="반복해서 말할수록 실제 여행에서 더 쉽게 나옵니다.";
 }
-function renderWrong(){
- const keys=Object.keys(state.wrong).sort();
- if(!keys.length){wrongList.innerHTML='<div class="kr">아직 저장된 오답이 없어요.</div>';return;}
- wrongList.innerHTML=keys.map(w=>`
-   <div class="listitem">
-     <div class="row">
-       <div style="flex:1"><b style="font-size:19px">${w}</b> <span class="kr">— ${state.wrong[w].meaning}</span></div>
-       <button class="sound" onclick="speak('${w.replace(/'/g,"\\'")}')">🔊</button>
-     </div>
-     <div class="small">틀린 횟수 ${state.wrong[w].count}회</div>
-   </div>`).join("");
+function startVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("voiceStatus").textContent="이 브라우저는 음성 입력을 지원하지 않아요.";return}
+ if(listening&&recognition){recognition.stop();return}
+ recognition=new SR();
+ recognition.lang="en-US";recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=1;
+ recognition.onstart=()=>{listening=true;$("micBtn").textContent="⏹";$("voiceStatus").textContent="영어로 말해보세요…"};
+ recognition.onresult=e=>{
+   let t="";for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;
+   $("replyInput").value=t.trim();
+ };
+ recognition.onerror=e=>{
+   $("voiceStatus").textContent=e.error==="not-allowed"?"마이크 권한을 허용해 주세요.":"음성을 인식하지 못했어요. 다시 말해보세요.";
+ };
+ recognition.onend=()=>{
+   listening=false;$("micBtn").textContent="🎤";
+   if($("replyInput").value.trim())$("voiceStatus").textContent="인식 완료. 보내기를 눌러주세요.";
+ };
+ try{recognition.start()}catch(e){}
 }
-function renderStats(){
- const acc=state.total?Math.round(state.correct/state.total*100):0;
- statsText.innerHTML=`
-   <div class="listitem"><b>연속 학습</b><div class="en">${state.streak}일</div></div>
-   <div class="listitem"><b>총 퀴즈</b><div class="en">${state.total}문제</div></div>
-   <div class="listitem"><b>누적 정답</b><div class="en">${state.correct}문제</div></div>
-   <div class="listitem"><b>정답률</b><div class="en">${acc}%</div></div>
-   <div class="listitem"><b>총 학습일</b><div class="en">${state.studyDays.length}일</div></div>`;
+function renderHistory(){
+ const last=SCENARIOS.find(s=>s.id===state.lastScenario);
+ $("historyList").innerHTML=`
+  <div style="margin-bottom:14px"><b>역할극 시작</b><div style="font-size:26px;font-weight:900">${state.sessions}회</div></div>
+  <div style="margin-bottom:14px"><b>완료한 대화</b><div style="font-size:26px;font-weight:900">${state.completed}회</div></div>
+  <div><b>최근 연습</b><div style="font-size:18px;font-weight:800;margin-top:4px">${last?last.icon+" "+last.title:"아직 없음"}</div></div>`;
 }
-answerInput?.addEventListener("keydown",e=>{if(e.key==="Enter")submitTyped();});
-refreshHome();
-
-let deferredInstallPrompt = null;
-
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  const btn = document.getElementById("installBtn");
-  if(btn) btn.classList.remove("hidden");
-});
-
-async function installPWA(){
-  if(!deferredInstallPrompt){
-    alert("브라우저 메뉴에서 '홈 화면에 추가' 또는 '앱 설치'를 선택해 주세요.");
-    return;
-  }
-  deferredInstallPrompt.prompt();
-  await deferredInstallPrompt.userChoice;
-  deferredInstallPrompt = null;
-  const btn = document.getElementById("installBtn");
-  if(btn) btn.classList.add("hidden");
-}
-
-if("serviceWorker" in navigator){
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(console.error);
-  });
-}
-
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{
+ if(b.dataset.view==="role"&&!current){showView("home");return}
+ showView(b.dataset.view)
+}));
+$("sendBtn").addEventListener("click",sendReply);
+$("replyInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendReply()});
+$("micBtn").addEventListener("click",startVoice);
+$("restartBtn").addEventListener("click",()=>{if(current)startScenario(current)});
+renderScenarios();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body>
 </html>

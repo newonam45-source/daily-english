@@ -1,12 +1,12 @@
 {
-  "name": "Daily English",
-  "short_name": "Daily English",
-  "description": "매일 20문제로 영어를 연습하는 간단한 학습 앱",
+  "name": "Travel English v5 Roleplay",
+  "short_name": "Travel English",
+  "description": "여행 영어 자동 역할극 학습 앱",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f7fb",
-  "theme_color": "#3867d6",
+  "background_color": "#f6f8fc",
+  "theme_color": "#2457d6",
   "lang": "ko-KR",
   "icons": [
     {
